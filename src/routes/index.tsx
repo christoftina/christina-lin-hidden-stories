@@ -496,10 +496,9 @@ const FILTERS: ("All" | Kind)[] = ["All", "Design", "Research", "Leadership & ho
 
 const FACTS = [
   ["Education", "UC San Diego"],
-  ["Year", "4th year · transfer student"],
+  ["Year", "2nd year transfer"],
   ["Major", "Cognitive Science — Design & Interaction"],
   ["Minor", "Speculative Design"],
-  ["Graduating", "Spring 2027"],
   ["Honors", "Regents Scholar"],
 ];
 
@@ -960,7 +959,7 @@ function Index() {
             <p className="label-ui mb-3 text-primary-ink">A little about me</p>
             <h2 className="font-display text-4xl md:text-5xl">About</h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              I'm a 4th-year transfer student and Regents Scholar at UC San Diego, majoring in Cognitive Science with a specialization in Design &amp; Interaction. I'm drawn to product design because it sits right where my two interests meet: understanding how people think, and making things that fit how they actually behave.
+              I'm a 2nd-year transfer student and Regents Scholar at UC San Diego, majoring in Cognitive Science with a specialization in Design &amp; Interaction. I'm drawn to product design because it sits right where my two interests meet: understanding how people think, and making things that fit how they actually behave.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               My path runs through research labs, student design teams, hackathons and a summer in Tokyo at MixBash, a YC startup. Today I design with PMC, mentor one of ACM Projects' design teams and do qualitative analysis at the Mental Health in Design Lab.
