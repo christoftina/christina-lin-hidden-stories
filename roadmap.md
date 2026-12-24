@@ -37,3 +37,4 @@
 - [x] Tab icon from Christina's CL flower logo (favicon.ico 16/32/48, PNG 32/512, apple-touch-icon).\n
 - [x] A.R.I.A moved from case studies to side work; SDcohelp (SanD Hacks 2026) added with hand-drawn logo, prototype and Devpost links; case studies three across on wide screens.\n
 - [x] Playground images: Describe Me thumbnail and Google Tree Stamps screenshot (also in the Tree Stamps page).\n
+- [x] COGS 187A Apple Maps gas discovery case study (WIP badge): cropped prototype video, summary table image, phone screenshots for the three redesign components, research and findings summarized in copy.

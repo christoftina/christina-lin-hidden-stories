@@ -191,6 +191,7 @@ function CaseStudyPage() {
           <div className="rounded-3xl border border-border bg-card p-6 shadow-soft md:p-10">
           <p className="label-ui mb-6 text-primary-ink">{study.sideProject ? "Side project" : "Case study"} · {study.org}</p>
           {study.orgLogo && <img src={study.orgLogo.src} alt={study.orgLogo.alt} width={585} height={367} className="mb-6 h-auto w-48 rounded-lg" />}
+          {study.wip && <p className="label-ui mb-6 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-accent-foreground"><span className="size-1.5 rounded-full bg-primary" /> WIP · Work in progress</p>}
           {study.placeholder && <p className="label-ui mb-6 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-accent-foreground"><span className="size-1.5 rounded-full bg-primary" /> Full case study in progress</p>}
           <h1 className="font-display max-w-4xl text-4xl leading-tight md:text-6xl">{study.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{study.summary}</p>
