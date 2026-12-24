@@ -27,9 +27,9 @@ function StoryBlock({ section }: { section: StorySection }) {
         </ul>
       )}
       {section.items && (
-        <div className="mt-6 max-w-3xl space-y-4">
+        <div className={section.layout === "list" ? "mt-6 max-w-3xl divide-y divide-border" : "mt-6 max-w-3xl space-y-4"}>
           {section.items.map((item) => (
-            <div key={item.text} className="rounded-2xl bg-baby-soft p-5">
+            <div key={item.text} className={section.layout === "list" ? "py-5 first:pt-0 last:pb-0" : "rounded-2xl bg-baby-soft p-5"}>
               <p className="text-xs font-medium tracking-wide text-primary-ink uppercase">{item.label}</p>
               <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
             </div>
@@ -37,11 +37,11 @@ function StoryBlock({ section }: { section: StorySection }) {
         </div>
       )}
       {section.components && (
-        <div className="mt-8 divide-y divide-border">
+        <div className="mt-5 divide-y divide-border">
           {section.components.map((c) => (
-            <div key={c.title} className="flex flex-col gap-6 py-6 first:pt-0 last:pb-0 md:flex-row md:items-center md:justify-between">
+            <div key={c.title} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
-                <h3 className="font-display text-2xl leading-tight">{c.title}</h3>
+                <h3 className="font-display text-xl leading-tight">{c.title}</h3>
                 {c.paragraphs?.map((paragraph) => (
                   <p key={paragraph} className="mt-3 leading-relaxed text-muted-foreground">{paragraph}</p>
                 ))}
@@ -57,7 +57,7 @@ function StoryBlock({ section }: { section: StorySection }) {
               </div>
               {c.image && (
                 <figure className="shrink-0 self-start md:self-center">
-                  <img src={c.image.src} alt={c.image.alt} className="h-auto w-36 rounded-xl shadow-soft md:w-40" />
+                  <img src={c.image.src} alt={c.image.alt} className="h-auto w-24 rounded-lg shadow-soft md:w-28" />
                   <figcaption className="mt-2 max-w-40 text-xs text-muted-foreground">{c.image.caption}</figcaption>
                 </figure>
               )}

@@ -37,7 +37,8 @@ export type StorySection = {
   /** Phone-framed prototype recordings shown at the end of this story section. */
   videos?: { src: string; poster: string; caption: string; width: number; height: number }[];
   /** Sub-topics with text on the left and a small image on the right. */
-  components?: { title: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string; caption: string } }[];
+  components?: { title: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string; caption: string } }[];  /** Show items as a plain vertical list instead of cards. */
+  layout?: "list";
 };
 
 export type Case = {
@@ -442,6 +443,7 @@ export const CASES: Case[] = [
       },
       {
         id: "findings", title: "Findings from the first round",
+        layout: "list",
         paragraphs: [
           "All four participants struggled with gas planning in Apple Maps. Task 2 failed for everyone, and no one completed the fuel cost estimate inside the app. Here is how each participant did:",
         ],
@@ -549,6 +551,7 @@ export const CASES: Case[] = [
       },
       {
         id: "round-2-findings", title: "Round 2 findings",
+        layout: "list",
         paragraphs: [
           "Preferences split. Three participants preferred Prototype 1, and P8, who tested Prototype 2 first, preferred Prototype 2.",
         ],
@@ -564,6 +567,7 @@ export const CASES: Case[] = [
       },
       {
         id: "final-analysis", title: "Final analysis: Prototype 1 vs. Prototype 2",
+        layout: "list",
         paragraphs: ["Each prototype won on a different measure, which made the trade-offs clear."],
         items: [
           { label: "Spatial confidence & cleanliness (Prototype 1 won, 3 of 4 users)", text: "Pins on an interactive map, alongside three visible station cards, matched people's existing Apple Maps habits. Prototype 2's tall top slider took up about a third of the screen and hid the map behind a fixed sheet, which dropped its clutter scores to 1–3/10." },
