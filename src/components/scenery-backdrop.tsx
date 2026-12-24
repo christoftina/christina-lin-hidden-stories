@@ -2,8 +2,24 @@
  * Cartoon sky-and-meadow scenery that sits fixed behind every page:
  * a blue gradient sky with a soft sun and slowly drifting clouds,
  * and rolling green hills with grass tufts and little baby flowers along the bottom.
- * Purely decorative (aria-hidden, no pointer events).
+ * Purely decorative (aria-hidden), except the clouds: click one and it poofs
+ * into a puff of smoke, then drifts back in a little while later.
  */
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+const RESPAWN_MS = 9000;
+
+// Smoke puffs, positioned relative to the cloud's center (cloud box is 220 x 110).
+const PUFFS = [
+  { x: -52, y: -6, s: 1.0, d: 0.02 },
+  { x: -18, y: -34, s: 1.25, d: 0 },
+  { x: 22, y: -30, s: 1.15, d: 0.06 },
+  { x: 56, y: -4, s: 1.0, d: 0.1 },
+  { x: -30, y: 18, s: 0.95, d: 0.08 },
+  { x: 8, y: 22, s: 1.1, d: 0.14 },
+  { x: 44, y: 16, s: 0.9, d: 0.12 },
+];
 
 const CLOUDS = [
   { top: "9%", scale: 1.1, duration: 110, delay: -20 },
@@ -24,6 +40,25 @@ function Cloud() {
         <path d="M18 84c8 6 16 8 24 8h158c4-4 8-10 9-16-8 9-20 12-33 12H40c-8 0-15-1-22-4z" fill="#e4eef8" />
       </g>
     </svg>
+  );
+}
+
+function Poof() {
+  return (
+    <>
+      {PUFFS.map((p, i) => (
+        <span
+          key={i}
+          className="animate-puff pointer-events-none absolute size-24 rounded-full bg-[radial-gradient(circle,#ffffff_0%,#f3f9ff_42%,rgba(226,238,250,0.6)_62%,rgba(226,238,250,0)_72%)]"
+          style={{
+            left: `calc(50% + ${p.x}px)`,
+            top: `calc(50% + ${p.y}px)`,
+            animationDelay: `${p.d}s`,
+            "--puff-scale": p.s,
+          } as CSSProperties}
+        />
+      ))}
+    </>
   );
 }
 
@@ -49,6 +84,22 @@ function Tuft({ x, y }: { x: number; y: number }) {
 }
 
 export function SceneryBackdrop() {
+  const [popped, setPopped] = useState<boolean[]>(() => CLOUDS.map(() => false));
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => timers.current.forEach((t) => window.clearTimeout(t));
+  }, []);
+
+  const pop = (i: number) => {
+    if (popped[i]) return;
+    setPopped((prev) => prev.map((v, j) => (j === i ? true : v)));
+    const t = window.setTimeout(() => {
+      setPopped((prev) => prev.map((v, j) => (j === i ? false : v)));
+    }, RESPAWN_MS);
+    timers.current.push(t);
+  };
+
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* sky */}
@@ -62,8 +113,15 @@ export function SceneryBackdrop() {
           className="animate-cloud absolute left-0"
           style={{ top: c.top, animationDuration: `${c.duration}s`, animationDelay: `${c.delay}s` }}
         >
-          <div style={{ transform: `scale(${c.scale})`, transformOrigin: "left top" }} className="opacity-95">
-            <Cloud />
+          <div
+            onClick={() => pop(i)}
+            style={{ transform: `scale(${c.scale})`, transformOrigin: "left top" }}
+            className={popped[i] ? "pointer-events-none relative" : "pointer-events-auto relative cursor-pointer"}
+          >
+            <div className={popped[i] ? "animate-poof" : "animate-appear opacity-95"}>
+              <Cloud />
+            </div>
+            {popped[i] && <Poof />}
           </div>
         </div>
       ))}

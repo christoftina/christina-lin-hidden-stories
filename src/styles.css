@@ -165,6 +165,23 @@
 
 @keyframes cloud { from { transform: translateX(-280px) } to { transform: translateX(calc(100vw + 40px)) } }
 @utility animate-cloud { animation: cloud 120s linear infinite; }
+@keyframes poof {
+  0% { opacity: 0.95; transform: scale(1); filter: blur(0); }
+  35% { opacity: 0.7; transform: scale(1.12); filter: blur(2px); }
+  100% { opacity: 0; transform: scale(1.35); filter: blur(10px); }
+}
+@keyframes puff {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(calc(var(--puff-scale, 1) * 0.3)); }
+  60% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(calc(var(--puff-scale, 1) * 1.9)); }
+}
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 0.95; transform: scale(1); }
+}
+@utility animate-poof { animation: poof 0.6s ease-out forwards; }
+@utility animate-puff { animation: puff 0.9s ease-out forwards; }
+@utility animate-appear { animation: appear 0.8s ease-out both; }
 
 @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1) } 50% { transform: translate(18px, -14px) scale(1.06) } }
 @utility animate-drift { animation: drift 12s ease-in-out infinite; }
