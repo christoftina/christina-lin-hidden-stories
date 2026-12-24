@@ -39,3 +39,4 @@
 - [x] Playground images: Describe Me thumbnail and Google Tree Stamps screenshot (also in the Tree Stamps page).\n
 - [x] COGS 187A Apple Maps gas discovery case study (WIP badge): cropped prototype video, summary table image, phone screenshots for the three redesign components, research and findings summarized in copy.
 - [x] Apple Maps case study: competitive analysis table, low-fi sketches (options 2 and 3), round 2 plan, both prototype videos, round 2 findings with P5–P8 table, final analysis.
+- [x] Apple Maps case: Apple Maps logo as title image, roles listed as contributions, one Redesign components section with images beside the text, duplicate Overview id removed.

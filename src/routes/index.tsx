@@ -36,6 +36,8 @@ export type StorySection = {
   images?: CaseImage[];
   /** Phone-framed prototype recordings shown at the end of this story section. */
   videos?: { src: string; poster: string; caption: string; width: number; height: number }[];
+  /** Sub-topics with text on the left and a small image on the right. */
+  components?: { title: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string; caption: string } }[];
 };
 
 export type Case = {
@@ -385,14 +387,23 @@ export const CASES: Case[] = [
     wip: true,
     title: "Gas discovery on Apple Maps — finding cheaper stops along the route",
     shortName: "Apple Maps Gas Discovery",
+    orgLogo: { src: "/media/cogs187a/apple-maps-logo.webp", alt: "Apple Maps logo" },
     org: "COGS 187A · UC San Diego",
+    role: "UX Researcher & Designer",
     timeline: "Fall 2026",
     tags: ["UX research", "Usability testing", "Interaction design"],
     summary: "My team and I extended Apple Maps' gas discovery so drivers can compare and find gas stations along their route, with the prices and trip costs that the app currently leaves out.",
-    contributions: [],
+    contributions: [
+      "Round 1 user testing",
+      "Low-fidelity sketches",
+      "High-fidelity prototype development #1 (co-built)",
+      "Second user testing plan",
+      "KPI success criterion table",
+      "Round 2 user testing",
+    ],
     story: [
       {
-        id: "overview", title: "Overview",
+        id: "context", title: "Project context",
         paragraphs: [
           "Planning gas stops on a road trip means finding a station near the halfway point, comparing prices, and working out how much the stop and the total trip will cost. We wanted to see how well Apple Maps supports that task today, and then extend its gas discovery feature so people can compare and find gas along their route.",
         ],
@@ -473,57 +484,30 @@ export const CASES: Case[] = [
         paragraphs: [
           "Across all four participants, three recurring problems came up. We chose these as the components to redesign.",
         ],
-      },
-      {
-        id: "problem-discovery", title: "1 · Discovery & hidden detour time (4 of 4 users)",
-        paragraphs: [
-          "When adding a stop before starting navigation, Apple Maps anchors searches near the origin or final destination rather than along the route. Users had to guess midpoint cities like Bakersfield or Lost Hills by hand, got stuck in repetitive add and delete loops, and could not see how many extra minutes a stop added without doing mental math.",
-        ],
-        bullets: [
-          "\u201cIt's really repetitive to go back and forth\u201d (P4)",
-          "\u201cdelete the gas station stop just to check how much extra time\u201d (P1)",
-        ],
-        images: [
+        components: [
           {
-            src: "/media/cogs187a/apple-maps-phone-discovery.webp",
-            alt: "Apple Maps route view with search anchored near the destination, and a gas station search panel at the bottom",
-            caption: "Search anchors near the destination instead of along the route",
-            section: "Problem 1",
+            title: "1 · Discovery & hidden detour time (4 of 4 users)",
+            paragraphs: [
+              "When adding a stop before starting navigation, Apple Maps anchors searches near the origin or final destination rather than along the route. Users guessed midpoint cities by hand, got stuck in add and delete loops, and could not see how many extra minutes a stop added.",
+            ],
+            bullets: ["\u201cIt's really repetitive to go back and forth\u201d (P4)", "\u201cdelete the gas station stop just to check how much extra time\u201d (P1)"],
+            image: { src: "/media/cogs187a/apple-maps-phone-discovery.webp", alt: "Apple Maps route view with search anchored near the destination", caption: "Search anchors near the destination" },
           },
-        ],
-      },
-      {
-        id: "problem-prices", title: "2 · Zero gas price visibility (4 of 4 users)",
-        paragraphs: [
-          "Every participant failed Task 2 because Apple Maps does not display fuel prices or let people sort or filter by price. All four said they would abandon Apple Maps for another app, a website or highway signs to find cheap gas.",
-        ],
-        bullets: [
-          "\u201cYou physically can't do that\u201d because it doesn't show the prices (P2)",
-          "\u201cI'm not seeing a filter for which is the cheapest\u201d (P4)",
-        ],
-        images: [
           {
-            src: "/media/cogs187a/apple-maps-phone-price.webp",
-            alt: "Apple Maps gas station list with no price filter, a distance-based sort, and no prices shown on cards or pins",
-            caption: "No price filter or cheapest sort, and no prices on cards or pins",
-            section: "Problem 2",
+            title: "2 · Zero gas price visibility (4 of 4 users)",
+            paragraphs: [
+              "Every participant failed Task 2 because Apple Maps does not show fuel prices or let people sort or filter by price. All four said they would switch to another app, a website or highway signs.",
+            ],
+            bullets: ["\u201cYou physically can't do that\u201d because it doesn't show the prices (P2)", "\u201cI'm not seeing a filter for which is the cheapest\u201d (P4)"],
+            image: { src: "/media/cogs187a/apple-maps-phone-price.webp", alt: "Apple Maps gas station list with no price filter and no prices on cards", caption: "No price filter or cheapest sort" },
           },
-        ],
-      },
-      {
-        id: "problem-cost", title: "3 · No trip fuel or cost estimate (4 of 4 users)",
-        paragraphs: [
-          "Apple Maps shows the total route distance, but it offers no way to turn miles into estimated fuel stops or trip cost. Users relied on external calculators, rough personal guesses, or pencil and paper.",
-        ],
-        bullets: [
-          "\u201cit would be a little too difficult\u201d (P3)",
-        ],
-        images: [
           {
-            src: "/media/cogs187a/apple-maps-phone-cost.webp",
-            alt: "Apple Maps gas station list showing only the distance to each Costco, with no fuel stops or trip cost",
-            caption: "Only distance is shown, so fuel math happens outside the app",
-            section: "Problem 3",
+            title: "3 · No trip fuel or cost estimate (4 of 4 users)",
+            paragraphs: [
+              "Apple Maps shows total route distance but cannot turn miles into fuel stops or trip cost, so users relied on external calculators, rough guesses or pencil and paper.",
+            ],
+            bullets: ["\u201cit would be a little too difficult\u201d (P3)"],
+            image: { src: "/media/cogs187a/apple-maps-phone-cost.webp", alt: "Apple Maps gas station list showing only distance to each Costco", caption: "Only distance is shown" },
           },
         ],
       },
