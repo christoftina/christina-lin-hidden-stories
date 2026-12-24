@@ -37,6 +37,29 @@ function StoryBlock({ section }: { section: StorySection }) {
         </div>
       )}
       {section.images && <InlineGallery images={section.images} />}
+      {section.videos && (
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
+          {section.videos.map((v) => (
+            <figure key={v.src} className="flex flex-col items-center">
+              <video
+                src={v.src}
+                poster={v.poster}
+                width={v.width}
+                height={v.height}
+                controls
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={v.caption}
+                className="h-auto max-h-[70vh] w-auto max-w-full shadow-soft"
+                style={{ aspectRatio: `${v.width} / ${v.height}`, borderRadius: "1.5rem" }}
+              />
+              <figcaption className="mt-4 text-center text-sm text-muted-foreground">{v.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       </div>
     </section>
   );

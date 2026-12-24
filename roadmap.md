@@ -38,3 +38,4 @@
 - [x] A.R.I.A moved from case studies to side work; SDcohelp (SanD Hacks 2026) added with hand-drawn logo, prototype and Devpost links; case studies three across on wide screens.\n
 - [x] Playground images: Describe Me thumbnail and Google Tree Stamps screenshot (also in the Tree Stamps page).\n
 - [x] COGS 187A Apple Maps gas discovery case study (WIP badge): cropped prototype video, summary table image, phone screenshots for the three redesign components, research and findings summarized in copy.
+- [x] Apple Maps case study: competitive analysis table, low-fi sketches (options 2 and 3), round 2 plan, both prototype videos, round 2 findings with P5–P8 table, final analysis.

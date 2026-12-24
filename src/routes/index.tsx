@@ -34,6 +34,8 @@ export type StorySection = {
   items?: { label: string; text: string }[];
   /** Images shown at the end of this story section. */
   images?: CaseImage[];
+  /** Phone-framed prototype recordings shown at the end of this story section. */
+  videos?: { src: string; poster: string; caption: string; width: number; height: number }[];
 };
 
 export type Case = {
@@ -388,15 +390,6 @@ export const CASES: Case[] = [
     tags: ["UX research", "Usability testing", "Interaction design"],
     summary: "My team and I extended Apple Maps' gas discovery so drivers can compare and find gas stations along their route, with the prices and trip costs that the app currently leaves out.",
     contributions: [],
-    video: {
-      src: "/media/cogs187a/apple-maps-prototype.mp4",
-      poster: "/media/cogs187a/apple-maps-prototype-poster.webp",
-      caption: "Prototype walkthrough of the redesigned gas stop flow",
-      width: 432,
-      height: 912,
-      radius: "1.5rem",
-      device: "phone",
-    },
     story: [
       {
         id: "overview", title: "Overview",
@@ -457,6 +450,25 @@ export const CASES: Case[] = [
         ],
       },
       {
+        id: "competitive-analysis", title: "Competitive analysis",
+        paragraphs: [
+          "We compared Google Maps with two dedicated gas apps, GasBuddy and Fuelio, across five criteria: how fuel prices appear, how route search works, whether detour time is shown, filters, and fuel cost.",
+        ],
+        items: [
+          { label: "Google Maps", text: "Best integration of fuel prices and detour information into navigation." },
+          { label: "GasBuddy", text: "Most advanced fuel price comparison and trip cost estimation tools." },
+          { label: "Fuelio", text: "Strong focus on vehicle-specific fuel consumption and route-based refueling." },
+        ],
+        images: [
+          {
+            src: "/media/cogs187a/competitive-analysis-table.webp",
+            alt: "Comparison table of Google Maps, GasBuddy and Fuelio across fuel prices, route search, detour time, filters and fuel cost",
+            caption: "Cross-competitor comparison",
+            section: "Competitive analysis",
+          },
+        ],
+      },
+      {
         id: "redesign-components", title: "Redesign components",
         paragraphs: [
           "Across all four participants, three recurring problems came up. We chose these as the components to redesign.",
@@ -513,6 +525,68 @@ export const CASES: Case[] = [
             caption: "Only distance is shown, so fuel math happens outside the app",
             section: "Problem 3",
           },
+        ],
+      },
+      {
+        id: "low-fi-sketches", title: "Low-fidelity sketches",
+        paragraphs: ["Before building the prototypes, we sketched three directions:"],
+        items: [
+          { label: "Option 1", text: "Kept the existing Apple Maps gas list and added a gas cost option to the station rows." },
+          { label: "Option 2", text: "A slidable feature to reach a gas station, leading to a vertical view of the whole route. Recommended gas stops would sit in one line, and each stop would stay editable." },
+          { label: "Option 3", text: "An 'add gas' button for gas issues, a filter list of stations with gas prices, and comparison tables that show stations side by side." },
+        ],
+        images: [
+          { src: "/media/cogs187a/low-fi-sketch-option-2.webp", alt: "Hand-drawn sketch of a slidable route view and a vertical list of gas stops", caption: "Option 2: slidable route view with a vertical stops indicator", section: "Low-fidelity sketches" },
+          { src: "/media/cogs187a/low-fi-sketch-option-3.webp", alt: "Hand-drawn sketches of an add gas button, a filtered gas station list, and side-by-side station comparison", caption: "Option 3: add gas button, filtered station list and side-by-side comparison", section: "Low-fidelity sketches" },
+        ],
+      },
+      {
+        id: "round-2-plan", title: "Round 2 testing plan",
+        paragraphs: [
+          "For round 2 we tested both high-fidelity prototypes with four new participants (P5–P8) in 15–30 minute sessions, held in pairs. The scenario: driving from San Diego to San Francisco with friends and splitting gas costs (12-gallon tank, 30 MPG, regular gas).",
+          "Before opening the app, we asked: When you need gas on a long drive, how do you decide where to stop?",
+        ],
+        items: [
+          { label: "Task 1 · Discovery", text: "Find the cheapest gas station that adds no more than 15 minutes to your total drive time, and add it as a stop." },
+          { label: "Task 2 · Premium cash price", text: "Your truck takes premium gas. Find the cheapest premium price nearby if you want to pay in cash." },
+          { label: "Task 3 · Trip fuel cost", text: "With an 8-gallon, 26 MPG tank, determine the total estimated fuel cost for the trip." },
+          { label: "Task 4 · Number of stops", text: "With the same tank, figure out roughly how many gas stops the trip would take." },
+        ],
+      },
+      {
+        id: "prototypes", title: "Two high-fidelity prototypes",
+        paragraphs: [
+          "Round 2 compared two directions to see which fit people's habits best. Prototype 1 extends the native Apple Maps look, with blue highlights, a fuel-grade dropdown and clickable price cards on the map. Prototype 2 adds a My Car profile that works out trip fuel cost and the number of stops automatically, with a top corridor slider and a sheet over the map.",
+        ],
+        videos: [
+          { src: "/media/cogs187a/apple-maps-prototype.mp4", poster: "/media/cogs187a/apple-maps-prototype-poster.webp", caption: "Prototype 1: native Apple Maps look with clickable price cards", width: 432, height: 912 },
+          { src: "/media/cogs187a/apple-maps-prototype-2.mp4", poster: "/media/cogs187a/apple-maps-prototype-2-poster.webp", caption: "Prototype 2: My Car profile with automatic trip fuel cost", width: 432, height: 864 },
+        ],
+      },
+      {
+        id: "round-2-findings", title: "Round 2 findings",
+        paragraphs: [
+          "Preferences split. Three participants preferred Prototype 1, and P8, who tested Prototype 2 first, preferred Prototype 2.",
+        ],
+        items: [
+          { label: "P5 · Budget-conscious driver", text: "Normally uses GasBuddy alongside maps and strongly preferred Prototype 1. Found Premium plus Cash ($5.81) easily. Calculated trip fuel by hand (about $105). A built-in estimate would be very helpful, but they would keep the gas feature on in either version." },
+          { label: "P6 · Costco-focused driver", text: "Strongly preferred Prototype 1 for its clean, native Apple Maps feel, rating it 7–8/10 for low clutter versus 1–2/10 for Prototype 2. Prototype 2's top bar took up a third of the screen, and the $92 estimate was hard to trust. Calculated the trip by hand ($115.20, 2 stops) and would turn the gas feature off on Prototype 2." },
+          { label: "P7 · Half-tank refueler", text: "Strongly preferred Prototype 1 as more intuitive, rating it 6–7/10 for low clutter versus 2–3/10 for Prototype 2. Prototype 2 was harder to discover because it asked for a destination first, and its sheet hid the map. Felt a money estimate was not personally needed, though valued the feature for detour time." },
+          { label: "P8 · Midpoint planner (tested Prototype 2 first)", text: "Preferred Prototype 2 and rated task discovery 8–9/10. Entering vehicle specs (8 gallons, 26 MPG) into My Car gave $102 in estimated fuel and 2 stops with no manual math. On Prototype 1, cash and credit prices were buried inside station cards, and assistant suggestions forced manual math (about $105)." },
+        ],
+        images: [
+          { src: "/media/cogs187a/round-2-summary-table.webp", alt: "Summary comparison table of participants P5 to P8 across discovery, trip cost math, clutter, value, and preferred prototype", caption: "Full summary comparison table (P5–P8)", section: "Round 2 findings" },
+        ],
+      },
+      {
+        id: "final-analysis", title: "Final analysis: Prototype 1 vs. Prototype 2",
+        paragraphs: ["Each prototype won on a different measure, which made the trade-offs clear."],
+        items: [
+          { label: "Spatial confidence & cleanliness (Prototype 1 won, 3 of 4 users)", text: "Pins on an interactive map, alongside three visible station cards, matched people's existing Apple Maps habits. Prototype 2's tall top slider took up about a third of the screen and hid the map behind a fixed sheet, which dropped its clutter scores to 1–3/10." },
+          { label: "Automated math vs. manual calculation (Prototype 2 won)", text: "Prototype 1 made all four users calculate trip cost and stops themselves. With Prototype 2's My Car profile, the app gave the total trip cost ($102) and 2 stops at once, though one participant distrusted the $92 figure without seeing how it was calculated." },
+          { label: "Task framing & order bias", text: "Asking for gas 'nearby you' favored Prototype 1's local search, while Prototype 2 focused on highway stops along the route. P8, the only participant to test Prototype 2 first, completed every task smoothly and preferred Prototype 2." },
+          { label: "What held true", text: "Keeping Apple Maps' minimal look (Prototype 1) and revealing the stop tools only when needed (Prototype 2) avoided side effects on everyday navigation." },
+          { label: "What needed revision", text: "Our assumption that a persistent corridor slider would feel intuitive backfired: it cost map visibility and space for route cards." },
         ],
       },
     ],
