@@ -423,6 +423,7 @@ export const CASES: Case[] = [
       },
       {
         id: "tasks", title: "Tasks",
+        layout: "grid",
         paragraphs: ["Participants then completed four tasks on Apple Maps:"],
         items: [
           { label: "Task 1 · Route & gas discovery", text: "Set up the route and find a gas station to stop at roughly halfway." },
@@ -553,7 +554,7 @@ export const CASES: Case[] = [
         ],
         videos: [
           { src: "/media/cogs187a/apple-maps-prototype.mp4", poster: "/media/cogs187a/apple-maps-prototype-poster.webp", caption: "Prototype 1: native Apple Maps look with clickable price cards", width: 432, height: 912, href: "https://www.figma.com/proto/L1B63EGpvCnBt2v21VVpYl/COGS187A---Fuel-Assist?node-id=1-3&p=f&t=ocA0VAOGPSiAJ8n1-1&scaling=contain&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=1%3A3" },
-          { src: "/media/cogs187a/apple-maps-prototype-2.mp4", poster: "/media/cogs187a/apple-maps-prototype-2-poster.webp", caption: "Prototype 2: My Car profile with automatic trip fuel cost", width: 432, height: 864 },
+          { src: "/media/cogs187a/apple-maps-prototype-2.mp4", poster: "/media/cogs187a/apple-maps-prototype-2-poster.webp", caption: "Prototype 2: My Car profile with automatic trip fuel cost", width: 432, height: 864, href: "https://www.figma.com/make/TEpQScAtJLrRGhXR4FLPZv/Apple-Maps-Fuel-Planner?code-node-id=0-6&p=f&t=55qv32EpjRVPGe2v-0&fullscreen=1" },
         ],
       },
       {

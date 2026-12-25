@@ -86,8 +86,10 @@ function StoryBlock({ section }: { section: StorySection }) {
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {section.images.map((image) => (
             <figure key={image.src}>
-              <img src={image.src} alt={image.alt} className="h-auto w-full rounded-xl border border-border bg-white shadow-soft" />
-              <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">{image.caption}</figcaption>
+              <div className="flex h-72 items-center justify-center rounded-xl border border-border bg-white p-4 shadow-soft md:h-80">
+                <img src={image.src} alt={image.alt} className="max-h-full max-w-full object-contain" />
+              </div>
+              <figcaption className="mt-3 min-h-[4.5rem] text-xs leading-relaxed text-muted-foreground">{image.caption}</figcaption>
             </figure>
           ))}
         </div>
