@@ -34,6 +34,8 @@ export type StorySection = {
   items?: { label: string; text: string }[];
   /** Images shown at the end of this story section. */
   images?: CaseImage[];
+  /** Outside links shown under this story section. */
+  links?: { label: string; href: string }[];
   /** Phone-framed prototype recordings shown at the end of this story section. */
   videos?: { src: string; poster: string; caption: string; width: number; height: number }[];
   /** Sub-topics with text on the left and a small image on the right. */
@@ -550,6 +552,9 @@ export const CASES: Case[] = [
         id: "prototypes", title: "Two high-fidelity prototypes",
         paragraphs: [
           "Round 2 compared two directions to see which fit people's habits best. Prototype 1 extends the native Apple Maps look, with blue highlights, a fuel-grade dropdown and clickable price cards on the map. Prototype 2 adds a My Car profile that works out trip fuel cost and the number of stops automatically, with a top corridor slider and a sheet over the map.",
+        ],
+        links: [
+          { label: "Prototype 1 in Figma", href: "https://www.figma.com/proto/L1B63EGpvCnBt2v21VVpYl/COGS187A---Fuel-Assist?node-id=1-3&p=f&t=ocA0VAOGPSiAJ8n1-1&scaling=contain&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=1%3A3" },
         ],
         videos: [
           { src: "/media/cogs187a/apple-maps-prototype.mp4", poster: "/media/cogs187a/apple-maps-prototype-poster.webp", caption: "Prototype 1: native Apple Maps look with clickable price cards", width: 432, height: 912 },

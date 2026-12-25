@@ -42,3 +42,4 @@
 - [x] Apple Maps case: Apple Maps logo as title image, roles listed as contributions, one Redesign components section with images beside the text, duplicate Overview id removed.
 - [x] Apple Maps case: findings and final analysis as vertical lists; redesign components more compact.
 - [x] Apple Maps case: sketches show info text under images (no option pills); round 2 tasks as side-by-side vertical cards; final analysis as label/text rows; redesign components top-aligned.
+- [x] Apple Maps case: component images aligned in a fixed column; Prototype 1 Figma link added.

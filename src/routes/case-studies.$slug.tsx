@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowUp, ArrowUpRight } from "lucide-react";
 import { CASES, type StorySection } from "@/routes/index";
 import { Button } from "@/components/ui/button";
@@ -52,10 +52,10 @@ function StoryBlock({ section }: { section: StorySection }) {
         </div>
       )}
       {section.components && (
-        <div className="mt-5 divide-y divide-border">
+        <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-[minmax(0,1fr)_10rem]">
           {section.components.map((c) => (
-            <div key={c.title} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 md:flex-row md:items-start md:justify-between">
-              <div className="md:max-w-md">
+            <Fragment key={c.title}>
+              <div>
                 <h3 className="font-display text-xl leading-tight">{c.title}</h3>
                 {c.paragraphs?.map((paragraph) => (
                   <p key={paragraph} className="mt-3 leading-relaxed text-muted-foreground">{paragraph}</p>
@@ -70,13 +70,24 @@ function StoryBlock({ section }: { section: StorySection }) {
                   </ul>
                 )}
               </div>
-              {c.image && (
-                <figure className="shrink-0 self-start">
-                  <img src={c.image.src} alt={c.image.alt} className="h-auto w-24 rounded-lg shadow-soft md:w-28" />
-                  <figcaption className="mt-2 max-w-40 text-xs text-muted-foreground">{c.image.caption}</figcaption>
+              {c.image ? (
+                <figure className="w-32 justify-self-start">
+                  <img src={c.image.src} alt={c.image.alt} className="h-auto w-32 rounded-lg shadow-soft" />
+                  <figcaption className="mt-2 text-xs text-muted-foreground">{c.image.caption}</figcaption>
                 </figure>
+              ) : (
+                <div />
               )}
-            </div>
+            </Fragment>
+          ))}
+        </div>
+      )}
+      {section.links && (
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {section.links.map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-primary-ink underline-offset-4 hover:underline">
+              {link.label}<ArrowUpRight className="size-4" />
+            </a>
           ))}
         </div>
       )}
