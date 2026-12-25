@@ -52,7 +52,7 @@ function StoryBlock({ section }: { section: StorySection }) {
         </div>
       )}
       {section.components && (
-        <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-[minmax(0,1fr)_10rem]">
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-x-4 gap-y-8 md:grid-cols-[minmax(0,1fr)_9rem] md:gap-x-8">
           {section.components.map((c) => (
             <Fragment key={c.title}>
               <div>
@@ -71,23 +71,14 @@ function StoryBlock({ section }: { section: StorySection }) {
                 )}
               </div>
               {c.image ? (
-                <figure className="w-32 justify-self-start">
-                  <img src={c.image.src} alt={c.image.alt} className="h-auto w-32 rounded-lg shadow-soft" />
-                  <figcaption className="mt-2 text-xs text-muted-foreground">{c.image.caption}</figcaption>
+                <figure className="block w-28 justify-self-start text-left">
+                  <img src={c.image.src} alt={c.image.alt} className="block h-auto w-28 rounded-lg shadow-soft" />
+                  <figcaption className="mt-2 block w-28 text-xs leading-snug text-muted-foreground">{c.image.caption}</figcaption>
                 </figure>
               ) : (
                 <div />
               )}
             </Fragment>
-          ))}
-        </div>
-      )}
-      {section.links && (
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-          {section.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-primary-ink underline-offset-4 hover:underline">
-              {link.label}<ArrowUpRight className="size-4" />
-            </a>
           ))}
         </div>
       )}
@@ -121,6 +112,11 @@ function StoryBlock({ section }: { section: StorySection }) {
                 style={{ aspectRatio: `${v.width} / ${v.height}`, borderRadius: "1.5rem" }}
               />
               <figcaption className="mt-4 text-center text-sm text-muted-foreground">{v.caption}</figcaption>
+              {v.href && (
+                <a href={v.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition hover:opacity-90">
+                  Try Me Out<ArrowUpRight className="size-4" />
+                </a>
+              )}
             </figure>
           ))}
         </div>
