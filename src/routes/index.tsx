@@ -31,7 +31,7 @@ export type StorySection = {
   problem?: boolean;
   paragraphs?: string[];
   bullets?: string[];
-  items?: { label: string; text: string }[];
+  items?: { label: string; text?: string; points?: string[] }[];
   /** Images shown at the end of this story section. */
   images?: CaseImage[];
   /** Phone-framed prototype recordings shown at the end of this story section. */
@@ -444,15 +444,33 @@ export const CASES: Case[] = [
       },
       {
         id: "findings", title: "Findings from the first round",
-        layout: "list",
+        layout: "grid",
         paragraphs: [
-          "All four participants struggled with gas planning in Apple Maps. Task 2 failed for everyone, and no one completed the fuel cost estimate inside the app. Here is how each participant did:",
+          "All four participants struggled with gas planning in Apple Maps. Task 2 failed for everyone, and no one completed the fuel cost estimate inside the app.",
         ],
         items: [
-          { label: "P1 · First-time Apple Maps user", text: "Normally uses Google Maps and rated gas-stop planning 2 out of 7. Had no gas prices to compare, and adding a stop defaulted to stations near San Francisco or San Diego, which led to a 50-minute detour. Hard to edit the route, so they used an external calculator for fuel cost." },
-          { label: "P2 · Regular driver", text: "Has driven San Diego to San Francisco before and relied on prior knowledge and highway signs instead of the app. Could not tap station pins without losing the route, and the app gave no detour time or trip fuel cost." },
-          { label: "P3 · Road-tripper, about 3 trips a year", text: "Found planning stops overly repetitive and incomplete. Could only see ratings and distance, and kept adding and deleting Costco stops near San Diego. Fuel planning felt too much to hold in one app without pencil and paper." },
-          { label: "P4 · Occasional road-tripper", text: "Completed basic routing easily but hit friction on price and detour. Found no price filter or price display, could not see the detour time without adding and deleting the stop, and did the fuel math by hand." },
+          { label: "P1 · First-time Apple Maps user", points: [
+            "Usually uses Google Maps; rated gas-stop planning 2/7",
+            "No gas prices to compare",
+            "Adding a stop defaulted to San Francisco or San Diego, causing a 50-minute detour",
+            "Used an external calculator for fuel cost",
+          ] },
+          { label: "P2 · Regular driver", points: [
+            "Relied on prior knowledge and highway signs instead of the app",
+            "Couldn't tap station pins without losing the route",
+            "No detour time or trip fuel cost",
+          ] },
+          { label: "P3 · Road-tripper, about 3 trips a year", points: [
+            "Could only see ratings and distance, not prices",
+            "Got stuck adding and deleting Costco stops near San Diego",
+            "Fuel planning felt like too much without pencil and paper",
+          ] },
+          { label: "P4 · Occasional road-tripper", points: [
+            "Completed basic routing easily",
+            "No price filter or price display",
+            "Detour time hidden unless the stop is added and removed",
+            "Did all fuel math by hand",
+          ] },
         ],
         images: [
           {

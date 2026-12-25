@@ -37,7 +37,7 @@ function StoryBlock({ section }: { section: StorySection }) {
         >
           {section.items.map((item) => (
             <div
-              key={item.text}
+              key={item.label}
               className={
                 section.layout === "list" ? "py-5 first:pt-0 last:pb-0"
                 : section.layout === "rows" ? "grid gap-2 py-5 first:pt-0 last:pb-0 md:grid-cols-[14rem_1fr] md:gap-8"
@@ -45,8 +45,23 @@ function StoryBlock({ section }: { section: StorySection }) {
                 : "rounded-2xl bg-baby-soft p-5"
               }
             >
-              <p className={section.layout === "rows" ? "font-display text-xl leading-snug" : "text-xs font-medium tracking-wide text-primary-ink uppercase"}>{item.label}</p>
-              <p className={section.layout === "rows" ? "leading-relaxed text-muted-foreground" : "mt-2 leading-relaxed text-muted-foreground"}>{item.text}</p>
+              {item.points ? (
+                <>
+                  <p className="font-display text-xl leading-snug">{item.label}</p>
+                  <ul className="mt-4 space-y-2.5">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-3 leading-relaxed text-muted-foreground">
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />{point}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <p className={section.layout === "rows" ? "font-display text-xl leading-snug" : "text-xs font-medium tracking-wide text-primary-ink uppercase"}>{item.label}</p>
+                  <p className={section.layout === "rows" ? "leading-relaxed text-muted-foreground" : "mt-2 leading-relaxed text-muted-foreground"}>{item.text}</p>
+                </>
+              )}
             </div>
           ))}
         </div>
@@ -99,21 +114,23 @@ function StoryBlock({ section }: { section: StorySection }) {
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           {section.videos.map((v) => (
             <figure key={v.src} className="flex flex-col items-center">
-              <video
-                src={v.src}
-                poster={v.poster}
-                width={v.width}
-                height={v.height}
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={v.caption}
-                className="h-auto max-h-[70vh] w-auto max-w-full shadow-soft"
-                style={{ aspectRatio: `${v.width} / ${v.height}`, borderRadius: "1.5rem" }}
-              />
-              <figcaption className="mt-4 text-center text-sm text-muted-foreground">{v.caption}</figcaption>
+              <div className="flex h-[28rem] w-full items-center justify-center md:h-[34rem]">
+                <video
+                  src={v.src}
+                  poster={v.poster}
+                  width={v.width}
+                  height={v.height}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={v.caption}
+                  className="h-full w-auto max-w-full shadow-soft"
+                  style={{ aspectRatio: `${v.width} / ${v.height}`, borderRadius: "1.5rem" }}
+                />
+              </div>
+              <figcaption className="mt-4 min-h-[2.75rem] text-center text-sm text-muted-foreground">{v.caption}</figcaption>
               {v.href && (
                 <a href={v.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-soft transition hover:opacity-90">
                   Try Me Out<ArrowUpRight className="size-4" />
