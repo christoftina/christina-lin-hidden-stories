@@ -27,11 +27,26 @@ function StoryBlock({ section }: { section: StorySection }) {
         </ul>
       )}
       {section.items && (
-        <div className={section.layout === "list" ? "mt-6 max-w-3xl divide-y divide-border" : "mt-6 max-w-3xl space-y-4"}>
+        <div
+          className={
+            section.layout === "list" ? "mt-6 max-w-3xl divide-y divide-border"
+            : section.layout === "grid" ? "mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            : section.layout === "rows" ? "mt-6 max-w-4xl divide-y divide-border"
+            : "mt-6 max-w-3xl space-y-4"
+          }
+        >
           {section.items.map((item) => (
-            <div key={item.text} className={section.layout === "list" ? "py-5 first:pt-0 last:pb-0" : "rounded-2xl bg-baby-soft p-5"}>
-              <p className="text-xs font-medium tracking-wide text-primary-ink uppercase">{item.label}</p>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+            <div
+              key={item.text}
+              className={
+                section.layout === "list" ? "py-5 first:pt-0 last:pb-0"
+                : section.layout === "rows" ? "grid gap-2 py-5 first:pt-0 last:pb-0 md:grid-cols-[14rem_1fr] md:gap-8"
+                : section.layout === "grid" ? "flex h-full flex-col rounded-2xl bg-baby-soft p-5"
+                : "rounded-2xl bg-baby-soft p-5"
+              }
+            >
+              <p className={section.layout === "rows" ? "font-display text-xl leading-snug" : "text-xs font-medium tracking-wide text-primary-ink uppercase"}>{item.label}</p>
+              <p className={section.layout === "rows" ? "leading-relaxed text-muted-foreground" : "mt-2 leading-relaxed text-muted-foreground"}>{item.text}</p>
             </div>
           ))}
         </div>
@@ -39,8 +54,8 @@ function StoryBlock({ section }: { section: StorySection }) {
       {section.components && (
         <div className="mt-5 divide-y divide-border">
           {section.components.map((c) => (
-            <div key={c.title} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-2xl">
+            <div key={c.title} className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 md:flex-row md:items-start md:justify-between">
+              <div className="md:max-w-md">
                 <h3 className="font-display text-xl leading-tight">{c.title}</h3>
                 {c.paragraphs?.map((paragraph) => (
                   <p key={paragraph} className="mt-3 leading-relaxed text-muted-foreground">{paragraph}</p>
@@ -56,7 +71,7 @@ function StoryBlock({ section }: { section: StorySection }) {
                 )}
               </div>
               {c.image && (
-                <figure className="shrink-0 self-start md:self-center">
+                <figure className="shrink-0 self-start">
                   <img src={c.image.src} alt={c.image.alt} className="h-auto w-24 rounded-lg shadow-soft md:w-28" />
                   <figcaption className="mt-2 max-w-40 text-xs text-muted-foreground">{c.image.caption}</figcaption>
                 </figure>
@@ -65,7 +80,17 @@ function StoryBlock({ section }: { section: StorySection }) {
           ))}
         </div>
       )}
-      {section.images && <InlineGallery images={section.images} />}
+      {section.images && section.layout === "sketches" && (
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          {section.images.map((image) => (
+            <figure key={image.src}>
+              <img src={image.src} alt={image.alt} className="h-auto w-full rounded-xl border border-border bg-white shadow-soft" />
+              <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">{image.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {section.images && section.layout !== "sketches" && <InlineGallery images={section.images} />}
       {section.videos && (
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           {section.videos.map((v) => (

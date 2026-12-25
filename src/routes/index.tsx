@@ -38,7 +38,7 @@ export type StorySection = {
   videos?: { src: string; poster: string; caption: string; width: number; height: number }[];
   /** Sub-topics with text on the left and a small image on the right. */
   components?: { title: string; paragraphs?: string[]; bullets?: string[]; image?: { src: string; alt: string; caption: string } }[];  /** Show items as a plain vertical list instead of cards. */
-  layout?: "list";
+  layout?: "list" | "grid" | "rows" | "sketches";
 };
 
 export type Case = {
@@ -515,19 +515,26 @@ export const CASES: Case[] = [
       },
       {
         id: "low-fi-sketches", title: "Low-fidelity sketches",
-        paragraphs: ["Before building the prototypes, we sketched three directions:"],
-        items: [
-          { label: "Option 1", text: "Kept the existing Apple Maps gas list and added a gas cost option to the station rows." },
-          { label: "Option 2", text: "A slidable feature to reach a gas station, leading to a vertical view of the whole route. Recommended gas stops would sit in one line, and each stop would stay editable." },
-          { label: "Option 3", text: "An 'add gas' button for gas issues, a filter list of stations with gas prices, and comparison tables that show stations side by side." },
-        ],
+        layout: "sketches",
+        paragraphs: ["Before building the prototypes, we sketched a few directions:"],
         images: [
-          { src: "/media/cogs187a/low-fi-sketch-option-2.webp", alt: "Hand-drawn sketch of a slidable route view and a vertical list of gas stops", caption: "Option 2: slidable route view with a vertical stops indicator", section: "Low-fidelity sketches" },
-          { src: "/media/cogs187a/low-fi-sketch-option-3.webp", alt: "Hand-drawn sketches of an add gas button, a filtered gas station list, and side-by-side station comparison", caption: "Option 3: add gas button, filtered station list and side-by-side comparison", section: "Low-fidelity sketches" },
+          {
+            src: "/media/cogs187a/low-fi-sketch-option-2.webp",
+            alt: "Hand-drawn sketch of a slidable route view and a vertical list of gas stops",
+            caption: "A slidable feature to reach a gas station, leading to a vertical view of the whole route. Recommended gas stops would sit in one line, and each stop would stay editable.",
+            section: "Low-fidelity sketches",
+          },
+          {
+            src: "/media/cogs187a/low-fi-sketch-option-3.webp",
+            alt: "Hand-drawn sketches of an add gas button, a filtered gas station list, and side-by-side station comparison",
+            caption: "An 'add gas' button for gas issues, a filter list of stations with gas prices, and comparison tables that show stations side by side.",
+            section: "Low-fidelity sketches",
+          },
         ],
       },
       {
         id: "round-2-plan", title: "Round 2 testing plan",
+        layout: "grid",
         paragraphs: [
           "For round 2 we tested both high-fidelity prototypes with four new participants (P5–P8) in 15–30 minute sessions, held in pairs. The scenario: driving from San Diego to San Francisco with friends and splitting gas costs (12-gallon tank, 30 MPG, regular gas).",
           "Before opening the app, we asked: When you need gas on a long drive, how do you decide where to stop?",
@@ -567,11 +574,11 @@ export const CASES: Case[] = [
       },
       {
         id: "final-analysis", title: "Final analysis: Prototype 1 vs. Prototype 2",
-        layout: "list",
+        layout: "rows",
         paragraphs: ["Each prototype won on a different measure, which made the trade-offs clear."],
         items: [
-          { label: "Spatial confidence & cleanliness (Prototype 1 won, 3 of 4 users)", text: "Pins on an interactive map, alongside three visible station cards, matched people's existing Apple Maps habits. Prototype 2's tall top slider took up about a third of the screen and hid the map behind a fixed sheet, which dropped its clutter scores to 1–3/10." },
-          { label: "Automated math vs. manual calculation (Prototype 2 won)", text: "Prototype 1 made all four users calculate trip cost and stops themselves. With Prototype 2's My Car profile, the app gave the total trip cost ($102) and 2 stops at once, though one participant distrusted the $92 figure without seeing how it was calculated." },
+          { label: "Spatial confidence & cleanliness", text: "Prototype 1 won, with 3 of 4 users. Pins on an interactive map, alongside three visible station cards, matched people's existing Apple Maps habits. Prototype 2's tall top slider took up about a third of the screen and hid the map behind a fixed sheet, which dropped its clutter scores to 1–3/10." },
+          { label: "Automated math vs. manual calculation", text: "Prototype 2 won. Prototype 1 made all four users calculate trip cost and stops themselves. With Prototype 2's My Car profile, the app gave the total trip cost ($102) and 2 stops at once, though one participant distrusted the $92 figure without seeing how it was calculated." },
           { label: "Task framing & order bias", text: "Asking for gas 'nearby you' favored Prototype 1's local search, while Prototype 2 focused on highway stops along the route. P8, the only participant to test Prototype 2 first, completed every task smoothly and preferred Prototype 2." },
           { label: "What held true", text: "Keeping Apple Maps' minimal look (Prototype 1) and revealing the stop tools only when needed (Prototype 2) avoided side effects on everyday navigation." },
           { label: "What needed revision", text: "Our assumption that a persistent corridor slider would feel intuitive backfired: it cost map visibility and space for route cards." },
