@@ -46,3 +46,4 @@
 - [x] Apple Maps case: component images fixed to one left-aligned column on all widths; Try Me Out button under Prototype 1 linking to Figma.
 - [x] Apple Maps case: sketches in equal-size frames; round 1 tasks as side-by-side cards; Try Me Out under Prototype 2.
 - [x] Apple Maps case: Try Me Out buttons aligned via equal video frames; findings as bullet cards.
+- [x] Off the clock: removed Level row.

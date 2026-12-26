@@ -1009,7 +1009,6 @@ function ExperienceList() {
 
 function CharacterSheet() {
   const rows: [string, string][] = [
-    ["Level", "Senior"],
     ["School", "UC San Diego"],
     ["Class", "Aspiring UX/UI & Product Designer"],
     ["Skill", "Figma Design"],
